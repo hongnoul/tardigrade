@@ -1,0 +1,53 @@
+{
+  "$schema_version": 1,
+  "_comment": "Binaries L4 watches for change. Paths are macOS-canonical; iOS equivalents resolved by ipsw via dyld_shared_cache extraction.",
+
+  "primary": [
+    {
+      "id": "identityservicesd",
+      "path": "/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd",
+      "rationale": "drives IDS registration + signing orchestration",
+      "trigger": "wake_l3"
+    },
+    {
+      "id": "apsd",
+      "path": "/System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+      "rationale": "APNs connection daemon, push-token handshake",
+      "trigger": "wake_l3"
+    },
+    {
+      "id": "IDSFoundation",
+      "path": "/System/Library/PrivateFrameworks/IDSFoundation.framework/IDSFoundation",
+      "rationale": "shared IDS primitives and key derivation",
+      "trigger": "wake_l3"
+    },
+    {
+      "id": "IMFoundation",
+      "path": "/System/Library/PrivateFrameworks/IMFoundation.framework/IMFoundation",
+      "rationale": "iMessage framing; feeds into signing payloads",
+      "trigger": "wake_l3"
+    },
+    {
+      "id": "IMCore",
+      "path": "/System/Library/PrivateFrameworks/IMCore.framework/IMCore",
+      "rationale": "iMessage state machine",
+      "trigger": "wake_l3"
+    }
+  ],
+
+  "secondary": [
+    {
+      "id": "AppleAccount",
+      "path": "/System/Library/PrivateFrameworks/AppleAccount.framework/AppleAccount",
+      "rationale": "Apple ID auth glue feeding IDS",
+      "trigger": "notify_human"
+    }
+  ],
+
+  "ignore_patterns": [
+    "WebKit", "JavaScriptCore", "Safari",
+    "MobileMail", "Photos", "MobileMusic", "TV",
+    "Kernel", "IOKit", "Firmware",
+    "AssetCache", "Fonts", "Localization"
+  ]
+}
