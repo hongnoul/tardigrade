@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+
+# Rust
+target/
+Cargo.lock
+
+# Local state
+.tardigrade/
+state.json
+*.log
+*.pcap
+
+# Knowledge artifacts (never commit)
+knowledge/binaries/
+knowledge/ghidra/
+knowledge/pcaps/
+*.ipsw
+*.pkg
+*.dmg
+
+# Credentials
+secrets/
+*.pem
+*.key
+apple-id.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp

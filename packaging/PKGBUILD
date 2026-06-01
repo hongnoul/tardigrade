@@ -1,0 +1,35 @@
+# Maintainer: hongnoul
+pkgname=tardigrade-git
+pkgver=0.0.0.r0
+pkgrel=1
+pkgdesc="Self-adapting personal-use iMessage client for Linux"
+arch=('any')
+url="https://github.com/hongnoul/tardigrade"
+license=('MIT' 'AGPL3')
+depends=('python>=3.11' 'python-grpcio' 'python-cryptography' 'qemu-user-static')
+optdepends=('darling-git: native-binary signing backend'
+            'ghidra: required for the L3 reverse-engineering agent')
+makedepends=('git' 'python-build' 'python-installer' 'python-wheel')
+provides=('tardigrade')
+conflicts=('tardigrade')
+source=("$pkgname::git+https://github.com/hongnoul/tardigrade.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$pkgname"
+    printf "0.0.0.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+    cd "$pkgname"
+    # TODO: real build once runtime/ has a pyproject.toml
+    true
+}
+
+package() {
+    cd "$pkgname"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 packaging/systemd/tardigrade.service \
+        "$pkgdir/usr/lib/systemd/user/tardigrade.service"
+}

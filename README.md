@@ -1,0 +1,46 @@
+# tardigrade
+
+> A self-adapting, personal-use iMessage client for Linux. Survives Apple's hostile environment the way its namesake survives vacuum, radiation, and dehydration — by going dormant when broken, re-deriving itself when it wakes, and never trying to be a public service.
+
+**Status:** scaffold / pre-alpha. Nothing works yet. See [docs/DESIGN.md](docs/DESIGN.md).
+
+## Why
+
+Apple's iMessage gatekeeping is a moving target: hardware-rooted device certificates, obfuscated signing binaries that rotate with every macOS release, and server-side behavioral fingerprinting. Every previous Mac-free client (Beeper Mini, pypush-as-service) was killed within weeks not because the protocol is uncrackable, but because *services* are easy to anomaly-detect.
+
+tardigrade flips the framing: **one user, one identity, one device's worth of traffic, forever.** An LLM-driven reverse-engineering loop adapts the client to each Apple update; an emulation fallback keeps the lights on between adaptations.
+
+## Layers
+
+```
+L5  orchestrator/  long-running daemon, state machine, hot-swap
+L4  (in orch.)     watchers — release feed, health, APNs telemetry
+L3  agent/         LLM-driven RE loop: diff binaries, propose port, test
+L2  harness/       smoke tests, differential validators, canary contacts
+L1  runtime/       iMessage client w/ pluggable signing backend
+L0  knowledge/     versioned Ghidra DBs, past algorithms, postmortems
+```
+
+## Quick start (when MVP lands)
+
+```
+yay -S tardigrade-git
+systemctl --user enable --now tardigrade
+tardigrade-msg send +15551234567 "hello from arch"
+```
+
+## Scope & non-goals
+
+- **In scope:** personal use, single Apple ID, Arch Linux first, other distros best-effort.
+- **Out of scope:** SaaS, multi-tenancy, anything that puts >1 identity behind a single IP.
+
+## License
+
+Mixed (see each subdir):
+- `runtime/`, `harness/`, `orchestrator/`: MIT
+- `agent/`: AGPL-3.0
+- `knowledge/`: not distributed in this repo
+
+## Acknowledgements
+
+Stands on the shoulders of [pypush](https://github.com/JJTech0130/pypush), [Darling](https://www.darlinghq.org/), and everyone who has poked at Apple's stack and written it down.

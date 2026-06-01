@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package tardigrade.signing.v1;
+
+// SigningBackend is the single seam between the iMessage runtime client
+// and whatever-the-hell is producing valid APNs validation blobs today
+// (emulated macOS binary, native port, harvested blob pool, ...).
+//
+// All backends MUST be hot-swappable. The orchestrator promotes/demotes
+// implementations at runtime based on health and differential tests.
+service SigningBackend {
+  // Produce the opaque validation blob APNs expects for a given handshake.
+  rpc GenerateValidation(ValidationRequest) returns (ValidationResponse);
+
+  // Liveness + which Apple binary/algorithm version this backend implements.
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message ValidationRequest {
+  // Server-provided nonce from the APNs handshake.
+  bytes nonce = 1;
+  // The push token we're trying to register/authenticate.
+  bytes push_token = 2;
+  // Hardware-identity context (board ID, ROM, MLB serial, ...). The backend
+  // decides how to use these — emulated backend wires them straight into
+  // the Darwin binary's environment; native port consumes them directly.
+  map<string, string> hw_context = 3;
+  // Unix timestamp the client wants the blob to be valid at. Backends may
+  // refuse if too far from `now`.
+  int64 timestamp = 4;
+}
+
+message ValidationResponse {
+  // The opaque blob to hand to APNs.
+  bytes blob = 1;
+  // Self-reported expiry (seconds). Client uses this to decide cache TTL.
+  int32 ttl_seconds = 2;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  enum Status {
+    UNKNOWN = 0;
+    HEALTHY = 1;
+    DEGRADED = 2;  // can still sign but with reduced confidence
+    DOWN = 3;
+  }
+  Status status = 1;
+  // e.g. "emulated-macos", "native-port", "harvested-blob"
+  string backend_kind = 2;
+  // Apple binary version this backend was derived from (e.g. "14.4.1-23E224").
+  string algorithm_version = 3;
+  string detail = 4;
+}

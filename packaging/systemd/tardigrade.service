@@ -1,0 +1,16 @@
+[Unit]
+Description=tardigrade — self-adapting iMessage client orchestrator
+Documentation=https://github.com/hongnoul/tardigrade
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/tardigrade-orchestrator
+Restart=on-failure
+RestartSec=10
+# State lives under XDG_STATE_HOME
+Environment=TARDIGRADE_STATE_DIR=%S/tardigrade
+
+[Install]
+WantedBy=default.target
