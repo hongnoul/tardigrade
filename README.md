@@ -4,7 +4,18 @@
 
 Runs anywhere Python 3.11+ and a Linux/macOS/BSD userland exist. The signing backends have heavier requirements (Darling or qemu-user for the emulated path; nothing extra for native ports), but the orchestrator, harness, and agent are portable.
 
-**Status:** scaffold / pre-alpha. Nothing works yet. See [docs/DESIGN.md](docs/DESIGN.md).
+**Status:** scaffold + working L4 build-id watcher (29/29 tests passing, verified live against Apple feeds). Everything below L4 is design-stage. See [docs/DESIGN.md](docs/DESIGN.md) and [ROADMAP.md](ROADMAP.md).
+
+## Try the working slice (no install needed)
+
+```
+git clone https://github.com/hongnoul/tardigrade && cd tardigrade
+python -m venv .venv && .venv/bin/pip install pytest
+.venv/bin/python -m pytest tests/ -v          # 29 tests, all pure Python stdlib
+PYTHONPATH=src .venv/bin/python -m tardigrade.watcher.cli --device iPhone15,2 --device Mac15,3
+```
+
+Exit codes: `0` no change, `1` feed degraded, `2` unverified new build (manual review), `3` verified new build (wake L3).
 
 ## Why
 
