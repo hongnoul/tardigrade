@@ -8,6 +8,10 @@ Long-form architecture lives in the project Obsidian note. This file is the cano
 - **Acceptable failures:** hours-to-days outages during Apple updates; occasional Apple ID rotation; manual checkpoint when LLM confidence is low.
 - **Hard constraint:** one identity per IP. The moment we scale past that, anomaly detection wins.
 
+## Portability
+
+Nothing in tardigrade is distro-specific. The implementation language is Python (orchestrator, harness, agent, runtime) with optional Rust ports under `runtime/src/backends/native/`. Per-distro packaging (PKGBUILD, deb, Homebrew formula, Nix derivation, Containerfile) lives under `packaging/` and is best-effort — the source of truth is `pip install tardigrade`. The only hard host requirements are Python 3.11+, OpenSSL, and (for the `emulated-macos` backend) either Darling or qemu-user.
+
 ## Components
 
 ### L1 — runtime/

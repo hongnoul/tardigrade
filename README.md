@@ -1,6 +1,8 @@
 # tardigrade
 
-> A self-adapting, personal-use iMessage client for Linux. Survives Apple's hostile environment the way its namesake survives vacuum, radiation, and dehydration — by going dormant when broken, re-deriving itself when it wakes, and never trying to be a public service.
+> A self-adapting, personal-use iMessage client. Survives Apple's hostile environment the way its namesake survives vacuum, radiation, and dehydration — by going dormant when broken, re-deriving itself when it wakes, and never trying to be a public service.
+
+Runs anywhere Python 3.11+ and a Linux/macOS/BSD userland exist. The signing backends have heavier requirements (Darling or qemu-user for the emulated path; nothing extra for native ports), but the orchestrator, harness, and agent are portable.
 
 **Status:** scaffold / pre-alpha. Nothing works yet. See [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -24,14 +26,17 @@ L0  knowledge/     versioned Ghidra DBs, past algorithms, postmortems
 ## Quick start (when MVP lands)
 
 ```
-yay -S tardigrade-git
-systemctl --user enable --now tardigrade
-tardigrade-msg send +15551234567 "hello from arch"
+pipx install tardigrade            # or: pip install --user tardigrade
+tardigrade init                    # configures state dir + Apple ID
+tardigrade run                     # foreground; or use the systemd unit
+tardigrade-msg send +155****4567 "hello"
 ```
+
+Distro-specific install paths (AUR, Homebrew, Nix, Docker) live under `packaging/` and are best-effort contributions — none of them are the source of truth.
 
 ## Scope & non-goals
 
-- **In scope:** personal use, single Apple ID, Arch Linux first, other distros best-effort.
+- **In scope:** personal use, single Apple ID. Any Linux distro, macOS, *BSD.
 - **Out of scope:** SaaS, multi-tenancy, anything that puts >1 identity behind a single IP.
 
 ## License

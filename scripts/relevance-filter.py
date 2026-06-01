@@ -35,6 +35,9 @@ from typing import Optional
 SURFACE_PATH = pathlib.Path("orchestrator/config/surface.json")
 MANIFEST_PATH = pathlib.Path("knowledge/manifest.json")  # gitignored at L0
 IPSW_TOOL = shutil.which("ipsw")  # https://github.com/blacktop/ipsw
+# Install: `go install github.com/blacktop/ipsw/cmd/ipsw@latest` (works on any OS
+# with a Go toolchain) or download a release binary from the GitHub releases page.
+# Distro packages exist (AUR, Homebrew tap) but are not required.
 
 
 @dataclass
